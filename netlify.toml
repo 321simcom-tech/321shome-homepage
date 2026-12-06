@@ -4,6 +4,14 @@
 [functions]
   directory = "netlify/functions"
 
+# 신청 페이지 고정 주소. 홈페이지 버튼·리플렛 QR·문자 안내는 모두 321sim.com/apply 를 쓴다.
+# 모집이 바뀌어 신청 링크가 달라지면 아래 to 값 한 줄만 바꾸면 된다. (302 = 임시 이동)
+[[redirects]]
+  from = "/apply"
+  to = "https://projectos-dusky-eight.vercel.app/r/afcd75"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/api/auth"
   to = "/.netlify/functions/auth"
