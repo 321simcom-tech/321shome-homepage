@@ -2,9 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>삼이일심 — 2박 3일 강진 가족여행</title>
-<meta name="description" content="가족 모두가 각자의 시간을 보내고 다시 하나의 가족으로 만나는 2박 3일 강진 가족여행, 삼이일심.">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삼이일심 | 발달장애 아이와 가족을 위한 2박 3일 강진 여행</title>
+<meta name="description" content="부모는 쉬고, 발달장애 아이는 1:1 전담 선생님과 자기만의 여행을, 형제자매는 맞춤 체험을. 매일 저녁 다시 만나는 2박 3일 강진 가족여행, 삼이일심.">
+<link rel="canonical" href="https://321sim.com/">
+<link rel="icon" type="image/png" href="/images/321sim_logo.png">
+<link rel="apple-touch-icon" href="/images/321sim_logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="삼이일심">
+<meta property="og:url" content="https://321sim.com/">
+<meta property="og:title" content="삼이일심 | 발달장애 아이와 가족을 위한 2박 3일 강진 여행">
+<meta property="og:description" content="쉬는 것은 당연합니다. 그 시간, 아이도 행복합니다. 가족 모두가 각자의 시간을 보내고 다시 함께 만나는 여행.">
+<meta property="og:image" content="https://321sim.com/.netlify/images?url=%2Fimages%2Fmain2.jpeg&amp;w=1200&amp;h=630&amp;fit=cover">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css">
@@ -23,7 +37,7 @@
     </button>
     <div class="nav-panel" id="nav-panel">
       <nav class="main-nav" id="main-nav"></nav>
-      <a href="#apply" class="btn btn-primary btn-sm" data-key="nav.cta">참여 상담하기</a>
+      <a href="/apply" class="btn btn-primary btn-sm" data-key="nav.cta" data-href-key="nav.ctaHref">참여 의사 남기기</a>
     </div>
   </div>
 </header>
@@ -37,7 +51,7 @@
 2박 3일 강진 가족여행</p>
       <div class="hero-values" id="hero-values"></div>
       <div class="hero-ctas">
-        <a href="#apply" class="btn btn-primary" data-key="hero.ctaPrimary" data-href-key="hero.ctaPrimaryHref">우리 가족도 함께할 수 있을까요? →</a>
+        <a href="/apply" class="btn btn-primary" data-key="hero.ctaPrimary" data-href-key="hero.ctaPrimaryHref">우리 가족도 함께할 수 있을까요? →</a>
         <a href="#program" class="btn btn-outline" data-key="hero.ctaSecondary" data-href-key="hero.ctaSecondaryHref">2박 3일 프로그램 보기</a>
       </div>
     </div>
@@ -213,7 +227,7 @@
     <h2 class="light" data-key="finalCta.heading">이번 여행에서는
 가족 모두가 각자의 시간을 가져보세요.</h2>
     <div class="final-lines light" id="finalcta-lines"></div>
-    <a href="#apply" class="btn btn-primary" id="finalcta-cta" data-key="finalCta.cta" data-href-key="finalCta.ctaHref">우리 가족도 함께할 수 있을까요?</a>
+    <a href="/apply" class="btn btn-primary" id="finalcta-cta" data-key="finalCta.cta" data-href-key="finalCta.ctaHref">우리 가족도 함께할 수 있을까요?</a>
   </div>
 </section>
 
@@ -227,13 +241,18 @@
     <p class="footer-legal" data-key="footer.legalLine">대표 이채율 · 사업자등록번호 686-88-03416</p>
     <p class="footer-address" data-key="footer.address">전라남도 강진군 강진읍 탐진로 51, 103동 2호</p>
     <p class="footer-contact-line">
-      <span class="label-inline">대표전화</span><span data-key="footer.phone">0505-674-6142</span>
+      <span class="label-inline">대표전화</span><a class="footer-link" id="footer-phone" href="tel:05056746142" data-key="footer.phone">0505-674-6142</a>
       <span class="sep">·</span>
-      <span class="label-inline">이메일</span><span data-key="footer.email">321sim.com@gmail.com</span>
+      <span class="label-inline">이메일</span><a class="footer-link" id="footer-email" href="mailto:321sim.com@gmail.com" data-key="footer.email">321sim.com@gmail.com</a>
     </p>
     <p class="footer-copy" data-key="footer.copyright">Copyright © 321SIM. All rights reserved.</p>
   </div>
 </footer>
+
+<div class="mobile-cta" id="mobile-cta">
+  <a href="/apply" class="btn btn-primary" data-key="mobileCta.label" data-href-key="mobileCta.href">참여 의사 남기기</a>
+  <a href="tel:05056746142" class="btn btn-outline" id="mobile-cta-call" data-key="mobileCta.callLabel">전화 상담</a>
+</div>
 
 <script src="script.js"></script>
 </body>

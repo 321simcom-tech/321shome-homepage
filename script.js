@@ -78,6 +78,17 @@
     applySectionVisibility(data);
     hydrateSimpleFields(data);
 
+    // 전화·이메일: 관리자 화면의 값으로 tel:/mailto: 링크를 만든다.
+    if (data.footer) {
+      var telHref = data.footer.phone ? "tel:" + String(data.footer.phone).replace(/[^0-9+]/g, "") : null;
+      ["footer-phone", "mobile-cta-call"].forEach(function (id) {
+        var node = document.getElementById(id);
+        if (node && telHref) node.setAttribute("href", telHref);
+      });
+      var mailNode = document.getElementById("footer-email");
+      if (mailNode && data.footer.email) mailNode.setAttribute("href", "mailto:" + data.footer.email);
+    }
+
     // 로고: 이미지가 등록되어 있으면 기본 아이콘 대신 표시
     // 로고 이미지에는 회사명 문구가 이미 포함되어 있어, 로고 사용 시
     // 기본 아이콘과 옆의 중복 텍스트 라벨을 함께 숨긴다.
