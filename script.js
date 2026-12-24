@@ -87,7 +87,7 @@
     applySectionVisibility(data);
     hydrateSimpleFields(data);
 
-    // 전화·이메일: 관리자 화면의 값으로 tel:/mailto: 링크를 만든다.
+    // 전화·이메일: content.json의 값으로 tel:/mailto: 링크를 만든다.
     if (data.footer) {
       var telHref = data.footer.phone ? "tel:" + String(data.footer.phone).replace(/[^0-9+]/g, "") : null;
       ["footer-phone", "mobile-cta-call"].forEach(function (id) {

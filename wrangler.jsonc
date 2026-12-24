@@ -1,16 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "321sim-homepage",
-  "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   // wrangler가 배포 직전에 자동으로 dist/ 를 만든다. (Cloudflare 화면의 Build command는 비워둬도 됨)
   "build": { "command": "npm run build" },
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    // 관리자 로그인 주소만 worker/index.js 가 처리하고, 나머지는 파일을 그대로 내보낸다(무료·무제한).
-    "run_worker_first": ["/api/*"]
-  },
-  // 관리자 화면(Cloudflare 대시보드)에서 등록한 일반 변수를 배포 때 지우지 않는다.
-  "keep_vars": true
+  // 서버 코드 없이 dist/ 파일만 그대로 내보낸다.
+  "assets": { "directory": "./dist" },
+  // 정식 주소는 321sim.com. workers.dev 임시 주소는 쓰지 않는다.
+  "workers_dev": false,
+  "preview_urls": false
 }

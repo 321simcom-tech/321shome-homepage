@@ -7,7 +7,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const OUT = "dist";
-const PUBLIC = ["index.html", "styles.css", "script.js", "content.json", "robots.txt", "sitemap.xml", "_redirects", "_headers", "admin", "images"];
+const PUBLIC = ["index.html", "styles.css", "script.js", "content.json", "robots.txt", "sitemap.xml", "_redirects", "_headers", "images"];
 // script.js에서 쓰는 폭을 모두 포함해야 한다.
 const WIDTHS = [200, 320, 400, 480, 640, 700, 800, 1100, 1200, 1800];
 const OG_SOURCE = "images/main2.jpeg";

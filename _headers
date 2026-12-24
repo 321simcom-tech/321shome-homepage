@@ -2,6 +2,6 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
 
-# content.json은 관리자 화면에서 수시로 바뀌므로 항상 최신인지 확인하게 한다.
+# content.json은 글을 고칠 때마다 바뀌므로 항상 최신인지 확인하게 한다.
 /content.json
   Cache-Control: public, max-age=0, must-revalidate
