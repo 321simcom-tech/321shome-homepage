@@ -10,21 +10,30 @@
     return e;
   }
 
-  // Netlify Image CDN: 업로드된 사진(jpg/png/webp/gif)을 요청 크기에 맞춰 자동 리사이즈·압축.
-  // 배포 환경(Netlify)에서만 /.netlify/images 엔드포인트가 존재하므로, 로컬 미리보기
-  // (localhost/127.0.0.1 등)에서는 CDN을 거치지 않고 원본 파일 경로를 그대로 사용한다.
+  // 배포할 때 scripts/build.mjs가 사진을 폭별 webp로 줄여 /_img/<폭>/ 아래에 만들어 둔다.
+  // 폴더를 그대로 여는 로컬 미리보기에는 /_img/ 가 없으므로 원본 사진을 쓴다.
+  // 여기서 새로운 폭을 쓰면 scripts/build.mjs의 WIDTHS에도 추가해야 한다.
   var IS_LOCAL_PREVIEW = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname) || window.location.protocol === "file:";
   function isRasterImage(path) {
-    return /\.(jpe?g|png|webp|gif)(\?.*)?$/i.test(path || "");
+    return /^\/?images\/.+\.(jpe?g|png|webp|gif)$/i.test(path || "");
   }
-  function imgUrl(path, width, quality) {
+  function imgUrl(path, width) {
     if (!path || !isRasterImage(path) || IS_LOCAL_PREVIEW) return path;
-    var absPath = "/" + String(path).replace(/^\/+/, "");
-    return "/.netlify/images?url=" + encodeURIComponent(absPath) + "&w=" + width + "&q=" + (quality || 75);
+    var clean = String(path).replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
+    return "/_img/" + width + "/" + clean + ".webp";
   }
-  function imgSrcset(path, widths, quality) {
+  // 줄인 사진이 없으면(변환 실패 등) 원본으로 한 번만 되돌린다.
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    var m = img && img.tagName === "IMG" && /\/_img\/\d+\/(.+)\.webp$/.exec(img.currentSrc || img.src);
+    if (!m || img.dataset.fallback) return;
+    img.dataset.fallback = "1";
+    img.removeAttribute("srcset");
+    img.src = "/" + m[1];
+  }, true);
+  function imgSrcset(path, widths) {
     if (!path || !isRasterImage(path) || IS_LOCAL_PREVIEW) return "";
-    return widths.map(function (w) { return imgUrl(path, w, quality) + " " + w + "w"; }).join(", ");
+    return widths.map(function (w) { return imgUrl(path, w) + " " + w + "w"; }).join(", ");
   }
   function applyResponsiveImage(imgEl, path, widths, sizes, defaultWidth) {
     if (!imgEl || !path) return;

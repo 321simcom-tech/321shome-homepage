@@ -11,50 +11,35 @@ images/            사진 파일들 (지금은 자리표시용 이미지가 들�
 admin/             관리자 화면(Decap CMS) 설정
   index.html
   config.yml       관리자 화면에 어떤 입력창을 보여줄지 정의
-netlify.toml        배포 설정
+wrangler.jsonc      Cloudflare 배포 설정
+_redirects          /apply 신청 주소
+scripts/, worker/   사진 최적화, 관리자 로그인
 ```
 
 기존에 있던 `삼이일심 홈페이지.dc.html`, `삼이일심 홈페이지 - 페이퍼톤.dc.html`, `삼이일심 스타일 탐색.dc.html`, `support.js`는 디자인 초안(작업용) 파일이라 실제 배포되는 사이트에는 사용되지 않습니다. 삭제하지 않아도 사이트 동작에는 영향이 없습니다.
 
 ---
 
-## 1. 무료 배포 방법 (Netlify + GitHub)
+## 1. 배포 방법 (Cloudflare Workers + GitHub)
 
-**필요한 것**: GitHub 계정, Netlify 계정 (둘 다 무료로 가입 가능)
+`main` 브랜치에 저장될 때마다(관리자 화면 저장 포함) Cloudflare가 자동으로 다시 배포합니다.
 
-### 1) GitHub에 코드 올리기
-1. https://github.com 에서 새 저장소(Repository)를 만듭니다. (예: `321shome-homepage`, Private/Public 무관)
-2. 이 폴더(`321homepage`)를 그 저장소에 업로드합니다.
-   - GitHub Desktop을 쓰면 폴더를 그대로 드래그해서 올릴 수 있어 가장 쉽습니다.
-   - 또는 터미널에서:
-     ```bash
-     cd "321homepage 폴더 경로"
-     git init
-     git add .
-     git commit -m "홈페이지 초기 배포"
-     git branch -M main
-     git remote add origin https://github.com/내계정/저장소이름.git
-     git push -u origin main
-     ```
+1. Cloudflare 대시보드 → **Workers & Pages** → **Create** → GitHub 저장소 `321shome-homepage` 연결 (이 저장소 하나만 허용)
+2. 프로젝트 이름은 `321sim-homepage` (`wrangler.jsonc`의 `name`과 같아야 함), Production branch `main`, Build command는 비움, Deploy command는 `npx wrangler deploy`
+3. 발급된 `….workers.dev` 임시 주소에서 확인한 뒤, 도메인 `321sim.com`을 Cloudflare에 추가하고 가비아에서 네임서버를 Cloudflare가 알려준 값으로 변경
+4. 프로젝트 → Settings → Domains & Routes 에서 `321sim.com`, `www.321sim.com` 추가
 
-### 2) Netlify에 연결
-1. https://app.netlify.com 가입/로그인 (GitHub 계정으로 바로 가입 가능)
-2. "Add new site" → "Import an existing project" → GitHub 선택 → 방금 만든 저장소 선택
-3. Build command는 비워두고, Publish directory는 `.` (루트) 로 설정 (`netlify.toml`에 이미 지정되어 있어 자동 인식됨)
-4. "Deploy site" 클릭 → 1분 내로 `https://아무이름-1234.netlify.app` 같은 무료 주소가 발급됩니다.
+주요 파일: `wrangler.jsonc`(배포 설정), `scripts/build.mjs`(사진 최적화·배포 폴더 생성), `_redirects`(`/apply` 신청 주소), `_headers`(보안·캐시), `worker/index.js`(관리자 로그인 중계)
 
-이후로는 **GitHub에 새로 올릴 때마다(또는 관리자 화면에서 저장할 때마다) Netlify가 자동으로 사이트를 다시 배포**합니다.
-
-### 3) (선택) 내 도메인 연결
-가지고 있는 도메인(예: samiilsim.kr)이 있다면 Netlify의 "Domain settings"에서 무료로 연결할 수 있습니다. (도메인 자체 구매 비용은 별도)
+내 PC에서 확인: `npm install` 후 `npm run dev`
 
 ---
 
 ## 2. 관리자 화면(비개발자용 편집 화면) 설정
 
-이 사이트는 **Decap CMS**라는 무료 오픈소스 CMS가 `/admin` 경로에 이미 붙어 있습니다. 코드를 몰라도 로그인 후 화면에서 텍스트를 고치고 사진을 올리면, 자동으로 GitHub에 저장되고 Netlify가 사이트를 다시 배포합니다.
+이 사이트는 **Decap CMS**라는 무료 오픈소스 CMS가 `/admin` 경로에 이미 붙어 있습니다. 코드를 몰라도 로그인 후 화면에서 텍스트를 고치고 사진을 올리면, 자동으로 GitHub에 저장되고 Cloudflare가 사이트를 다시 배포합니다.
 
-로그인은 **GitHub 계정으로 직접 로그인하는 방식**입니다 (Netlify Identity/Git Gateway는 Netlify가 단종시켜서 사용하지 않음). `netlify/functions/auth.js`, `netlify/functions/callback.js`가 로그인 중계 역할을 하는 Netlify Function입니다.
+로그인은 **GitHub 계정으로 직접 로그인하는 방식**이며 `worker/index.js`가 중계합니다.
 
 ### 활성화 방법 (최초 1회만)
 
@@ -62,25 +47,23 @@ netlify.toml        배포 설정
 1. https://github.com/settings/developers 접속 → **"OAuth Apps"** 탭 → **"New OAuth App"**
 2. 입력값:
    - Application name: `삼이일심 관리자` (아무 이름)
-   - Homepage URL: `https://내사이트주소.netlify.app`
-   - Authorization callback URL: `https://내사이트주소.netlify.app/api/callback`
+   - Homepage URL: `https://321sim.com`
+   - Authorization callback URL: `https://321sim.com/api/callback`
 3. "Register application" 클릭 → **Client ID**가 발급됨
 4. "Generate a new client secret" 클릭 → **Client Secret** 발급 (이 값은 이후 딱 한 번만 보이니 안전한 곳에 잠시 복사해두기)
 
-**2) Netlify에 환경변수로 등록**
-1. Netlify 대시보드 → 사이트 선택 → **Project configuration → Environment variables**
-2. "Add a variable" → 아래 두 개를 각각 추가
-   - `GITHUB_OAUTH_CLIENT_ID` = 위에서 발급받은 Client ID
-   - `GITHUB_OAUTH_CLIENT_SECRET` = 위에서 발급받은 Client Secret
-3. 저장 후, **Deploys → Trigger deploy → Deploy site**로 한 번 재배포 (환경변수를 인식시키기 위함)
+**2) Cloudflare에 등록**
+프로젝트 → **Settings → Variables and Secrets** 에서 아래 두 개를 **Secret** 형식으로 추가
+   - `GITHUB_OAUTH_CLIENT_ID`
+   - `GITHUB_OAUTH_CLIENT_SECRET`
 
-> Client Secret은 절대 `content.json`이나 코드 파일, 채팅, 메모 등에 남기지 마세요. Netlify 환경변수에만 저장합니다.
+> Client Secret은 절대 `content.json`이나 코드 파일, 채팅, 메모 등에 남기지 마세요. Cloudflare Secret에만 저장합니다.
 
 **3) `admin/config.yml`의 저장소 정보 확인**
-`repo:`와 `base_url:` 값이 실제 GitHub 저장소, 실제 Netlify 사이트 주소와 일치하는지 확인합니다. (이미 맞게 설정되어 있다면 그대로 두면 됨)
+`repo:`와 `base_url:` 값이 실제 GitHub 저장소, 실제 사이트 주소와 일치하는지 확인합니다. (이미 맞게 설정되어 있다면 그대로 두면 됨)
 
 ### 이후 사용법
-- `내사이트주소.netlify.app/admin` 접속 → **"Login with GitHub"** 클릭 → GitHub 로그인/승인
+- `321sim.com/admin` 접속 → **"Login with GitHub"** 클릭 → GitHub 로그인/승인
 - "홈페이지 콘텐츠" → "전체 페이지 콘텐츠" 클릭
 - 섹션별(히어로, 일정, 후기, 회사 소개 등)로 텍스트를 수정하거나, 이미지 항목에서 새 사진을 업로드해 교체
 - 우측 상단 "Publish"(게시) 클릭 → 몇 초~1분 뒤 실제 사이트에 반영됨
@@ -114,4 +97,3 @@ netlify.toml        배포 설정
 ## 5. 향후 고도화 아이디어 (참고용, 지금 당장 필요한 것은 아님)
 
 - 방문자가 많아지고 검색엔진(SEO) 노출이 중요해지면, 지금의 "JS가 콘텐츠를 채워 넣는 방식" 대신 Eleventy/Astro 같은 정적 사이트 생성기로 전환해 완성된 HTML을 미리 만들어두는 방식을 검토할 수 있습니다.
-- 문의 폼이 필요해지면 Netlify Forms(무료 티어 제공)를 붙이면 별도 서버 없이 이메일로 문의를 받을 수 있습니다.

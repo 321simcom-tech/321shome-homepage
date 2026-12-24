@@ -2,7 +2,7 @@ backend:
   name: github
   repo: 321simcom-tech/321shome-homepage
   branch: main
-  base_url: https://mellifluous-semolina-e0899a.netlify.app
+  base_url: https://321sim.com
   auth_endpoint: api/auth
 
 media_folder: "images"
@@ -58,7 +58,7 @@ collections:
                   - { label: "메뉴 이름", name: "label", widget: string }
                   - { label: "이동 링크(#로 시작)", name: "href", widget: string }
               - { label: "참여 상담 버튼 텍스트", name: "cta", widget: string }
-              - { label: "참여 상담 버튼 링크", name: "ctaHref", widget: string, hint: "/apply 는 신청 페이지로 넘어가는 고정 주소입니다(netlify.toml에서 설정)." }
+              - { label: "참여 상담 버튼 링크", name: "ctaHref", widget: string, hint: "/apply 는 신청 페이지로 넘어가는 고정 주소입니다(_redirects 파일에서 설정)." }
 
           - label: "히어로(맨 위 화면)"
             name: "hero"

@@ -1,0 +1,4 @@
+# 신청 페이지 고정 주소. 홈페이지 버튼·리플렛 QR·문자 안내는 모두 321sim.com/apply 를 쓴다.
+# 모집이 바뀌어 신청 링크가 달라지면 아래 두 줄의 주소만 바꾸면 된다. (302 = 임시 이동)
+/apply https://projectos-dusky-eight.vercel.app/r/afcd75 302
+/apply/ https://projectos-dusky-eight.vercel.app/r/afcd75 302
